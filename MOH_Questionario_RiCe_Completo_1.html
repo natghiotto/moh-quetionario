@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cefalea da Uso Eccessivo di Farmaci — UO Diagnosi e Cura delle Cefalee Pavia</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap');
+:root {
+  --ink:#1a1a2e;--ink-mid:#4a4a6a;--ink-light:#8888aa;--rule:#d8d8e8;
+  --blue:#3d5a9e;--blue-l:#eef1f9;
+  --green:#2d7a5a;--green-l:#f0f9f5;
+  --purple:#6b4fa0;--purple-l:#f2eefb;
+  --orange:#b86a1a;--orange-l:#fff4e8;
+  --red:#a83232;--red-l:#fdf0f0;
+  --teal:#1a7a8a;--teal-l:#e8f7f9;
+  --rose:#8a2d5a;--rose-l:#fdf0f6;
+  --warn:#b84040;--warn-l:#fdf2f2;
+  --page:#fafaf8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--page);color:var(--ink);font-size:14px;line-height:1.6}
+.page{max-width:740px;margin:0 auto;padding:36px 32px}
+
+/* PROGRESS */
+.progress-bar{height:3px;background:var(--rule);border-radius:2px;margin-bottom:32px;overflow:hidden}
+.progress-fill{height:100%;background:var(--blue);border-radius:2px;transition:width 0.4s ease}
+.step-label{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-light);margin-bottom:8px}
+
+/* SEZIONE */
+.section{display:none}
+.section.active{display:block}
+
+/* HEADER SEZIONE */
+.sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
+.sec-pill{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Source Serif 4',serif;font-size:18px;font-weight:600;color:white;flex-shrink:0}
+.sec-title{font-family:'Source Serif 4',serif;font-size:19px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:3px}
+.sec-sub{font-size:12px;color:var(--ink-mid);font-style:italic}
+
+/* ISTRUZIONI */
+.instr{padding:11px 14px;margin-bottom:20px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.6}
+.i-blue{background:var(--blue-l);border-left:3px solid var(--blue);color:var(--blue)}
+.i-green{background:var(--green-l);border-left:3px solid var(--green);color:var(--green)}
+.i-purple{background:var(--purple-l);border-left:3px solid var(--purple);color:var(--purple)}
+.i-orange{background:var(--orange-l);border-left:3px solid var(--orange);color:var(--orange)}
+.i-teal{background:var(--teal-l);border-left:3px solid var(--teal);color:var(--teal)}
+.i-rose{background:var(--rose-l);border-left:3px solid var(--rose);color:var(--rose)}
+.i-red{background:var(--red-l);border-left:3px solid var(--red);color:var(--red)}
+
+/* SCALA HEADER */
+.sh{display:grid;padding:7px 0;border-bottom:1px solid var(--ink);margin-bottom:2px}
+.sh span{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-light);text-align:center;line-height:1.4}
+.sh span:first-child{text-align:left;color:var(--ink-mid)}
+.sh4{grid-template-columns:1fr 72px 72px 72px 72px}
+.sh5{grid-template-columns:1fr 56px 56px 56px 56px 56px}
+.sh-hit{grid-template-columns:1fr 60px 60px 60px 60px 60px}
+
+/* ITEM */
+.item{display:grid;padding:11px 0;border-bottom:.5px solid var(--rule);align-items:center}
+.item:last-of-type{border-bottom:2px solid var(--ink)}
+.item:hover{background:#f5f5fb}
+.it4{grid-template-columns:1fr 72px 72px 72px 72px}
+.it5{grid-template-columns:1fr 56px 56px 56px 56px 56px}
+.it-hit{grid-template-columns:1fr 60px 60px 60px 60px 60px}
+.item-q{display:flex;gap:10px;align-items:flex-start;padding-right:10px}
+.item-n{font-size:11px;color:var(--ink-light);min-width:18px;padding-top:2px;font-weight:500}
+.item-text{font-size:13px;color:var(--ink);line-height:1.5}
+.item-cell{display:flex;justify-content:center;align-items:center}
+input[type="radio"]{display:none}
+.rl{width:25px;height:25px;border:1.5px solid var(--rule);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;color:var(--ink-light);font-weight:500;transition:all .12s;user-select:none}
+.rl:hover{border-color:var(--blue);color:var(--blue)}
+input[type="radio"].r-blue:checked+.rl{background:var(--blue);border-color:var(--blue);color:white}
+input[type="radio"].r-green:checked+.rl{background:var(--green);border-color:var(--green);color:white}
+input[type="radio"].r-purple:checked+.rl{background:var(--purple);border-color:var(--purple);color:white}
+input[type="radio"].r-orange:checked+.rl{background:var(--orange);border-color:var(--orange);color:white}
+input[type="radio"].r-teal:checked+.rl{background:var(--teal);border-color:var(--teal);color:white}
+input[type="radio"].r-rose:checked+.rl{background:var(--rose);border-color:var(--rose);color:white}
+input[type="radio"].r-red:checked+.rl{background:var(--red);border-color:var(--red);color:white}
+
+/* SOTTOSCALA */
+.sub-label{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-light);padding:10px 0 3px;border-top:1px dashed var(--rule);margin-top:2px}
+.sub-label:first-of-type{border-top:none;padding-top:0}
+
+/* ANAGRAFICA */
+.anag-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light)}
+.field input,.field select{border:none;border-bottom:1px solid var(--rule);background:transparent;padding:5px 0;font-size:14px;color:var(--ink);width:100%;font-family:'DM Sans',sans-serif;appearance:none}
+.field input:focus,.field select:focus{outline:none;border-bottom-color:var(--blue)}
+.field-full{grid-column:1/-1}
+
+/* MIDAS */
+.midas-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:.5px solid var(--rule)}
+.midas-item:last-of-type{border-bottom:2px solid var(--ink)}
+.midas-q{flex:1;font-size:13px;color:var(--ink);line-height:1.5}
+.midas-input{width:72px;border:.5px solid var(--rule);border-radius:6px;padding:6px 10px;font-size:15px;text-align:center;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--page)}
+.midas-input:focus{outline:none;border-color:var(--blue);background:white}
+.midas-unit{font-size:11px;color:var(--ink-light);min-width:40px}
+
+/* NAVIGAZIONE */
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--rule)}
+.btn{border:none;border-radius:8px;padding:11px 24px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;transition:all .12s}
+.btn-prev{background:white;color:var(--ink);border:.5px solid var(--rule)}
+.btn-prev:hover{border-color:var(--ink)}
+.btn-next{background:var(--blue);color:white}
+.btn-next:hover{background:#2d4580}
+.btn-send{background:var(--green);color:white;padding:13px 32px;font-size:14px}
+.btn-send:hover{background:#1f5a40}
+.btn-send:disabled{background:var(--rule);color:var(--ink-light);cursor:not-allowed}
+.nav-info{font-size:12px;color:var(--ink-light);text-align:center}
+
+/* COVER */
+.cover{text-align:center;padding:20px 0}
+.cover-qr{display:flex;justify-content:center;margin:20px 0}
+.cover h2{font-family:'Source Serif 4',serif;font-size:24px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.cover-sub{font-size:13px;color:var(--ink-mid);margin-bottom:24px}
+.cover-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.cpill{background:white;border:.5px solid var(--rule);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--ink-mid)}
+.cover-time{font-size:12px;color:var(--ink-light);margin-bottom:24px}
+
+/* GRAZIE */
+.thanks{text-align:center;padding:40px 0}
+.thanks-icon{width:60px;height:60px;background:var(--green-l);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:28px}
+.thanks h2{font-family:'Source Serif 4',serif;font-size:22px;font-weight:600;color:var(--green);margin-bottom:8px}
+.thanks p{font-size:14px;color:var(--ink-mid);line-height:1.7}
+
+/* ERRORE */
+.err-msg{background:var(--warn-l);border:.5px solid var(--warn);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--warn);margin-top:12px;display:none}
+
+@media(max-width:600px){
+  .page{padding:20px 16px}
+  .sh4{grid-template-columns:1fr 56px 56px 56px 56px}
+  .it4{grid-template-columns:1fr 56px 56px 56px 56px}
+  .sh5{grid-template-columns:1fr 46px 46px 46px 46px 46px}
+  .it5{grid-template-columns:1fr 46px 46px 46px 46px 46px}
+  .rl{width:22px;height:22px;font-size:10px}
+  .anag-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- PROGRESS -->
+<div class="step-label"><span id="step-txt">Inizio</span><span id="step-num"></span></div>
+<div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+<!-- ===== COVER ===== -->
+<div class="section active" id="s0">
+  <div class="cover">
+    <div class="cover-qr"><div id="qr-cover"></div></div>
+    <h2>Cefalea da Uso Eccessivo di Farmaci</h2>
+    <div style="font-size:13px;font-weight:500;color:var(--ink-mid);margin-bottom:6px">UO Diagnosi e Cura delle Cefalee &middot; Pavia</div>
+    <div class="cover-sub">Le chiediamo di compilare questo questionario prima della visita.</div>
+    <div class="cover-pills">
+      <span class="cpill">LDQ — uso farmaci</span>
+      <span class="cpill">SDS — dipendenza</span>
+      <span class="cpill">PCS-I — pensieri sul dolore</span>
+      <span class="cpill">HADS — umore</span>
+      <span class="cpill">DERS — emozioni</span>
+      <span class="cpill">HIT-6 — impatto</span>
+      <span class="cpill">MIDAS — disabilità</span>
+    </div>
+    <div class="cover-time">⏱ Tempo stimato: 20–25 minuti · Non ci sono risposte giuste o sbagliate</div>
+    <button class="btn btn-next" onclick="goTo(1)" style="padding:13px 36px;font-size:14px">Inizia →</button>
+  </div>
+</div>
+
+<!-- ===== ANAGRAFICA ===== -->
+<div class="section" id="s1">
+  <div class="sec-header">
+    <div class="sec-pill" style="background:var(--ink)">A</div>
+    <div><div class="sec-title">Informazioni generali</div><div class="sec-sub">Dati anagrafici e cefalea</div></div>
+  </div>
+  <div class="anag-grid">
+    <div class="field field-full"><label>Codice paziente (le darà il medico)</label><input type="text" id="ID_Paziente" placeholder="es. MOH-001"></div>
+    <div class="field"><label>Data di nascita</label><input type="date" id="Data_Nascita"></div>
+    <div class="field"><label>Sesso</label>
+      <select id="Sesso"><option value="">—</option><option>Femmina</option><option>Maschio</option><option>Altro</option></select>
+    </div>
+    <div class="field"><label>Scolarità</label>
+      <select id="Scolarita"><option value="">—</option><option>Licenza elementare</option><option>Licenza media</option><option>Diploma superiore</option><option>Laurea triennale</option><option>Laurea magistrale o superiore</option></select>
+    </div>
+    <div class="field"><label>Professione</label><input type="text" id="Professione" placeholder="es. insegnante, operaio..."></div>
+    <div class="field"><label>Tipo di cefalea (diagnosi)</label>
+      <select id="Tipo_Cefalea"><option value="">—</option><option>Emicrania senza aura</option><option>Emicrania con aura</option><option>Cefalea tensiva cronica</option><option>Altra</option></select>
+    </div>
+    <div class="field"><label>Farmaco principalmente in overuse</label>
+      <select id="Farmaco_Overuse"><option value="">—</option><option>Triptani</option><option>FANS/analgesici semplici</option><option>Combinazioni</option><option>Oppiacei/codeina</option><option>Ergotamina</option><option>Più classi contemporaneamente</option></select>
+    </div>
+    <div class="field"><label>Giorni di cefalea al mese (media)</label><input type="number" id="Giorni_Cefalea_Mese" min="0" max="31" placeholder="es. 20"></div>
+    <div class="field"><label>Da quanti anni ha la cefalea?</label><input type="number" id="Anni_Cefalea" min="0" max="60" placeholder="anni"></div>
+    <div class="field"><label>Da quanti anni è cronica? (≥15gg/mese)</label><input type="number" id="Anni_Cronica" min="0" max="60" placeholder="anni"></div>
+    <div class="field"><label>Da quanti anni usa troppo i farmaci?</label><input type="number" id="Anni_Overuse" min="0" max="60" placeholder="anni"></div>
+    <div class="field"><label>Ha già fatto una detossificazione in passato?</label>
+      <select id="Fallimento_Withdrawal_Precedente"><option value="">—</option><option value="No">No, è la prima volta</option><option value="Si_successo">Sì, con successo</option><option value="Si_ricaduta">Sì, ma sono ricaduto/a</option></select>
+    </div>
+  </div>
+  <div class="nav">
+    <span></span>
+    <button class="btn btn-next" onclick="goTo(2)">Avanti →</button>
+  </div>
+</div>
+
+<!-- ===== LDQ ===== -->
+<div class="section" id="s2">
+  <div class="sec-header">
+    <div class="sec-pill" style="background:var(--blue)">1</div>
+    <div><div class="sec-title">Come usa i suoi farmaci per la cefalea?</div><div class="sec-sub">Leeds Dependence Questionnaire — versione per analgesici (Ferrari 2006)</div></div>
+  </div>
+  <div class="instr i-blue">Pensi ai farmaci che prende per la cefalea. Per ogni domanda, scelga la risposta che meglio descrive come si è sentito/a <strong>negli ultimi 3 mesi</strong>.</div>
+  <div class="sh sh4">
+    <span>Domanda</span>
+    <span>Mai<br><span style="font-size:9px">(0)</span></span>
+    <span>A volte<br><span style="font-size:9px">(1)</span></span>
+    <span>Spesso<br><span style="font-size:9px">(2)</span></span>
+    <span>Sempre<br><span style="font-size:9px">(3)</span></span>
+  </div>
+  <div id="ldq-c"></div>
+  <div class="nav">
+    <button class="btn btn-prev" onclick="goTo(1)">← Indietro</button>
+    <div class="nav-info" id="ldq-info"></div>
+    <button class="btn btn-next" onclick="goTo(3)">Avanti →</button>
+  </div>
+</div>
+
+<!-- ===== SDS ===== -->
+<div class="section" id="s3">
+  <div class="sec-header">
+    <div class="sec-pill" style="background:var(--green)">2</div>
+    <div><div class="sec-title">Come si sente riguardo al suo farmaco?</div><div class="sec-sub">Severity of Dependence Scale (Gossop 1995 — adattamento MOH)</div></div>
+  </div>
+  <div class="instr i-green">Per ognuna delle domande seguenti, scelga la risposta che meglio descrive come si è sentito/a <strong>negli ultimi 3 mesi</strong>.</div>
+  <div class="sh sh4">
+    <span>Domanda</span>
+    <span>Mai<br><span style="font-size:9px">(0)</span></span>
+    <span>A volte<br><span style="font-size:9px">(1)</span></span>
+    <span>Spesso<br><span style="font-size:9px">(2)</span></span>
+    <span>Sempre<br><span style="font-size:9px">(3)</span></span>
+  </div>
+  <div id="sds-c"></div>
+  <div class="nav">
+    <button class="btn btn-prev" onclick="goTo(2)">← Indietro</button>
+    <div class="nav-info" id="sds-info"></div>
+    <button class="btn btn-next" onclick="goTo(4)">Avanti →</button>
+  </div>
+</div>
+
+<!-- ===== PCS-I ===== -->
+<div class="section" id="s4">
+  <div class="sec-header">
+    <div class="sec-pill" style="background:var(--purple)">3</div>
+    <div><div class="sec-title">Come pensa al dolore?</div><div class="sec-sub">Pain Catastrophizing Scale — versione italiana (Sullivan 1995 / Monticone 2012)</div></div>
+  </div>
+  <div class="instr i-purple">Quando ha la cefalea, in che misura si ritrova in ognuna delle seguenti descrizioni? <strong>Da 0 (per niente) a 4 (sempre)</strong>.</div>
+  <div class="sh sh5">
+    <span>Domanda</span>
+    <span>Per<br>niente<br><span style="font-size:9px">(0)</span></span>
+    <span>Lieve-<br>mente<br><span style="font-size:9px">(1)</span></span>
+    <span>Mode-<br>rata-<br>mente<br><span style="font-size:9px">(2)</span></span>
+    <span>Molto<br><br><span style="font-size:9px">(3)</span></span>
+    <span>Sempre<br><br><span style="font-size:9px">(4)</span></span>
+  </div>
+  <div id="pcs-c"></div>
+  <div class="nav">
+    <button class="btn btn-prev" onclick="goTo(3)">← Indietro</button>
+    <div class="nav-info" id="pcs-info"></div>
+    <button class="btn btn-next" onclick="goTo(5)">Avanti →</button>
+  </div>
+</div>
+
+<!-- ===== HADS ===== -->
+<div class="section" id="s5">
+  <div class="sec-header">
+    <div class="sec-pill" style="background:var(--orange)">4</div>
+    <div><div class="sec-title">Come si è sentito/a di recente?</div><div class="sec-sub">Hospital Anxiety and Depression Scale (Zigmond & Snaith 1983)</div></div>
+  </div>
+  <div class="instr i-orange">Legga ogni affermazione e scelga la risposta che meglio descrive come si è sentito/a <strong>nell'ultima settimana</strong>. Risponda spontaneamente, senza pensarci troppo.</div>
+  <div id="hads-c"></div>
+  <div class="nav">
+    <button class="btn btn-prev" onclick="goTo(4)">← Indietro</button>
+    <div class="nav-info" id="hads-info"></div>
+    <button class="btn btn-next" onclick="goTo(6)">Avanti →</button>
+  </div>
+</div>
+
+<!-- ===== DERS ===== -->
+<div class="section" id="s6">
+  <div class="sec-header">
+    <div class="sec-pill" style="background:var(--teal)">5</div>
+    <div><div class="sec-title">Come gestisce le sue emozioni?</div><div class="sec-sub">Difficulties in Emotion Regulation Scale (Gratz 2004 / Sighinolfi 2010)</div></div>
+  </div>
+  <div class="instr i-teal">Utilizzando la scala da 1 a 5, indichi <strong>quanto spesso le seguenti affermazioni si applicano alla sua esperienza</strong>.<br><br>1 = Quasi mai (0-10%) · 2 = A volte (11-35%) · 3 = Circa la metà delle volte (36-65%) · 4 = Molte volte (66-90%) · 5 = Quasi sempre (91-100%)</div>
+  <div class="sh sh5">
+    <span>Affermazione</span>
+    <span>Quasi<br>mai<br><span style="font-size:9px">(1)</span></span>
+    <span>A<br>volte<br><span style="font-size:9px">(2)</span></span>
+    <span>Circa<br>metà<br><span style="font-size:9px">(3)</span></span>
+    <span>Molte<br>volte<br><span style="font-size:9px">(4)</span></span>
+    <span>Quasi<br>sempre<br><span style="font-size:9px">(5)</span></span>
+  </div>
+  <div id="ders-c"></div>
+  <div class="nav">
+    <button class="btn btn-prev" onclick="goTo(5)">← Indietro</button>
+    <div class="nav-info" id="ders-info"></div>
+    <button class="btn btn-next" onclick="goTo(7)">Avanti →</button>
+  </div>
+</div>
+
+<!-- ===== HIT-6 ===== -->
+<div class="section" id="s7">
+  <div class="sec-header">
+    <div class="sec-pill" style="background:var(--rose)">6</div>
+    <div><div class="sec-title">Quanto la cefalea influenza la sua vita?</div><div class="sec-sub">Headache Impact Test — HIT-6 (Kosinski 2003)</div></div>
+  </div>
+  <div class="instr i-rose">Le domande seguenti riguardano l'impatto della cefalea sulla sua vita <strong>nelle ultime 4 settimane</strong>.</div>
+  <div class="sh sh-hit">
+    <span>Domanda</span>
+    <span>Mai<br><span style="font-size:9px">(6)</span></span>
+    <span>Raramente<br><span style="font-size:9px">(8)</span></span>
+    <span>A volte<br><span style="font-size:9px">(10)</span></span>
+    <span>Molto<br>spesso<br><span style="font-size:9px">(11)</span></span>
+    <span>Sempre<br><span style="font-size:9px">(13)</span></span>
+  </div>
+  <div id="hit-c"></div>
+  <div class="nav">
+    <button class="btn btn-prev" onclick="goTo(6)">← Indietro</button>
+    <div class="nav-info" id="hit-info"></div>
+    <button class="btn btn-next" onclick="goTo(8)">Avanti →</button>
+  </div>
+</div>
+
+<!-- ===== MIDAS ===== -->
+<div class="section" id="s8">
+  <div class="sec-header">
+    <div class="sec-pill" style="background:var(--red)">7</div>
+    <div><div class="sec-title">Quanto la cefalea limita le sue attività?</div><div class="sec-sub">MIDAS — Migraine Disability Assessment (Stewart 2000)</div></div>
+  </div>
+  <div class="instr i-red">Risponda pensando ai <strong>3 mesi scorsi</strong>. Se un'attività non si applica alla sua situazione, scriva 0.</div>
+  <div id="midas-c"></div>
+  <div class="nav">
+    <button class="btn btn-prev" onclick="goTo(7)">← Indietro</button>
+    <div class="nav-info" id="midas-info"></div>
+    <button class="btn btn-next" onclick="goTo(9)">Avanti →</button>
+  </div>
+</div>
+
+<!-- ===== INVIO ===== -->
+<div class="section" id="s9">
+  <div class="sec-header">
+    <div class="sec-pill" style="background:var(--green)">✓</div>
+    <div><div class="sec-title">Questionario completato</div><div class="sec-sub">Controllo finale e invio</div></div>
+  </div>
+  <div id="riepilogo" style="background:white;border:.5px solid var(--rule);border-radius:10px;padding:20px;margin-bottom:20px"></div>
+  <div class="err-msg" id="err-msg">Si è verificato un errore nell'invio. Riprovi o contatti il personale del centro.</div>
+  <div class="nav">
+    <button class="btn btn-prev" onclick="goTo(8)">← Indietro</button>
+    <button class="btn btn-send" id="btn-send" onclick="sendData()">Invia al centro cefalee ✓</button>
+  </div>
+</div>
+
+<!-- ===== GRAZIE ===== -->
+<div class="section" id="s10">
+  <div class="thanks">
+    <div class="thanks-icon">✓</div>
+    <h2>Grazie per aver compilato il questionario</h2>
+    <p>Le sue risposte sono state inviate correttamente al Centro Cefalee.<br>Può mostrare questa schermata al personale come conferma.<br><br>Il medico esaminerà le sue risposte durante la visita.</p>
+  </div>
+</div>
+
+</div><!-- fine .page -->
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw7u7W0N1k-4HiUiiAChgoUKkfyFQQx6blEZs8SBPByLCDqPEU4KzniUoKBpL1POU9G/exec';
+const TOTAL_STEPS = 10;
+let currentStep = 0;
+
+// ---- DATI SCALE ----
+const ldqItems = [
+  "Si ritrova a pensare a quando potrà prendere il prossimo farmaco per la cefalea?",
+  "Prendere il farmaco per la cefalea è più importante di qualsiasi altra cosa durante la giornata?",
+  "Sente che il suo bisogno del farmaco è troppo forte per poterlo controllare?",
+  "Organizza le sue giornate attorno ai momenti in cui prende il farmaco?",
+  "Prende il farmaco in un modo particolare per aumentarne l'effetto (dosi più alte, combinazioni)?",
+  "Prende il farmaco per la cefalea mattina, pomeriggio e sera?",
+  "Una volta che ha iniziato a prendere il farmaco, sente di dover continuare?",
+  "Ottenere sollievo dal dolore è più importante del tipo specifico di farmaco che usa?",
+  "Ha bisogno del farmaco per sentirsi bene durante la giornata?",
+  "Trova difficile affrontare la giornata senza prendere il farmaco per la cefalea?"
+];
+
+const sdsItems = [
+  "Ha mai pensato che il suo uso di farmaci per la cefalea fosse fuori controllo?",
+  "L'idea di non poter prendere il farmaco per la cefalea la ha mai resa ansiosa o preoccupata?",
+  "Si è mai preoccupata/o per quanto spesso prende il farmaco per la cefalea?",
+  "Ha mai desiderato smettere di usare così spesso il farmaco per la cefalea?",
+  "Quanto le è difficile stare senza il farmaco per la cefalea quando ne avrebbe bisogno?"
+];
+
+const pcsGroups = [
+  { label:"Senso di impotenza", items:[
+    {i:1, t:"Mi preoccupo che la cefalea non finirà mai."},
+    {i:2, t:"Sento di non poter sopportare il dolore della cefalea."},
+    {i:3, t:"Penso che sia terribile e che non migliorerà mai."},
+    {i:4, t:"È orribile e sento che mi sopraffà completamente."},
+    {i:5, t:"Sento che non riesco più a sopportarlo."},
+    {i:12,t:"Mi chiedo se potrebbe succedermi qualcosa di grave a causa della cefalea."}
+  ]},
+  { label:"Magnificazione", items:[
+    {i:6, t:"Ho paura che il dolore della cefalea possa peggiorare."},
+    {i:7, t:"Continuo a pensare ad altri episodi di cefalea ancora più dolorosi."},
+    {i:13,t:"Mi rendo conto che è terribile e penso che non migliorerà mai."}
+  ]},
+  { label:"Ruminazione", items:[
+    {i:8, t:"Non riesco a togliermi la cefalea dalla testa."},
+    {i:9, t:"Continuo a pensare a quanto fa male."},
+    {i:10,t:"Continuo a pensare a quanto voglio che il dolore smetta."},
+    {i:11,t:"Non c'è niente che io possa fare per ridurre l'intensità della cefalea."}
+  ]}
+];
+
+const hadsItems = [
+  {t:"Mi sento teso/a o agitato/a:", opts:["Per niente","A volte","Spesso","Quasi sempre"], rev:false},
+  {t:"Mi godo ancora le cose che mi piacevano:", opts:["Come sempre","Non quanto prima","Solo un po'","Quasi per niente"], rev:true},
+  {t:"Ho una sensazione di paura, come se stesse per succedere qualcosa di terribile:", opts:["Per niente","Un po', ma non mi preoccupa","Sì, ma non è grave","Sì, molto"], rev:false},
+  {t:"Riesco a ridere e a vedere il lato divertente delle cose:", opts:["Come sempre","Non quanto prima","Raramente","Mai"], rev:true},
+  {t:"Pensieri di preoccupazione mi passano per la testa:", opts:["Solo di tanto in tanto","A volte","Spesso, ma non sempre","La maggior parte del tempo"], rev:false},
+  {t:"Mi sento allegro/a:", opts:["Sempre","A volte","Raramente","Mai"], rev:true},
+  {t:"Riesco a stare seduto/a tranquillo/a e a rilassarmi:", opts:["Sempre","Di solito","Raramente","Mai"], rev:true},
+  {t:"Mi sento come se fossi rallentato/a:", opts:["Mai","A volte","Molto spesso","Quasi sempre"], rev:false},
+  {t:"Provo una sensazione di paura come un nodo allo stomaco:", opts:["Mai","A volte","Abbastanza spesso","Molto spesso"], rev:false},
+  {t:"Ho perso interesse per il mio aspetto personale:", opts:["Mi prendo cura come sempre","Forse meno che prima","Non mi ci preoccupo quanto dovrei","Completamente"], rev:false},
+  {t:"Mi sento agitato/a come se dovessi sempre fare qualcosa:", opts:["Molto poco","Abbastanza poco","Abbastanza","Moltissimo"], rev:false},
+  {t:"Aspetto con soddisfazione le cose che verranno:", opts:["Come sempre","Un po' meno che prima","Molto meno che prima","Quasi mai"], rev:true},
+  {t:"Ho di colpo sensazioni di panico:", opts:["Mai","Non spesso","Abbastanza spesso","Molto spesso"], rev:false},
+  {t:"Riesco a godermi un buon libro, la radio o la TV:", opts:["Spesso","A volte","Raramente","Molto raramente"], rev:true}
+];
+
+const dersItems = [
+  "Sono sereno/a riguardo a ciò che provo",
+  "Presto attenzione a come mi sento",
+  "Vivo le mie emozioni come travolgenti e fuori dal controllo",
+  "Non ho idea di come mi sento",
+  "Ho difficoltà a dare un senso a ciò che provo",
+  "Presto attenzione alle mie emozioni",
+  "So esattamente come mi sento",
+  "Mi interessa come mi sento",
+  "Sono confuso/a riguardo a ciò che provo",
+  "Quando sono turbato/a, riconosco le mie emozioni",
+  "Quando sono turbato/a, mi arrabbio con me stesso/a perché mi sento in quel modo",
+  "Quando sono turbato/a, mi imbarazza sentirmi in quel modo",
+  "Quando sono turbato/a, ho delle difficoltà a completare il mio lavoro",
+  "Quando sono turbato/a, perdo il controllo",
+  "Quando sono turbato/a, credo che rimarrò in quello stato per molto tempo",
+  "Quando sono turbato/a, credo che finirò per sentirmi depresso/a",
+  "Quando sono turbato/a, faccio fatica a focalizzarmi su altre cose",
+  "Quando sono turbato/a, mi sento senza controllo",
+  "Quando sono turbato/a, posso comunque finire le cose che devo fare",
+  "Quando sono turbato/a, mi vergogno con me stesso/a perché mi sento in quel modo",
+  "Quando sono turbato/a, so che alla fine posso trovare un modo per sentirmi meglio",
+  "Quando sono turbato/a, mi sento debole",
+  "Quando sono turbato/a, sento di potere ancora avere il controllo dei miei comportamenti",
+  "Quando sono turbato/a, mi sento in colpa perché mi sento in quel modo",
+  "Quando sono turbato/a, ho delle difficoltà a concentrarmi",
+  "Quando sono turbato/a, ho delle difficoltà nel controllare i miei comportamenti",
+  "Quando sono turbato/a, credo che non ci sia niente che io possa fare per sentirmi meglio",
+  "Quando sono turbato/a, mi irrito con me stesso/a perché mi sento in quel modo",
+  "Quando sono turbato/a, inizio a sentirmi molto male con me stesso/a",
+  "Quando sono turbato/a, credo che crogiolarmi in questa emozione sia l'unica cosa che io possa fare",
+  "Quando sono turbato/a, perdo il controllo sui miei comportamenti",
+  "Quando sono turbato/a, faccio fatica a pensare a qualcosa di diverso",
+  "Quando sono turbato/a, mi ci vuole molto tempo per sentirmi meglio"
+];
+// item reverse DERS (1-based): 1,2,6,7,8,10,19,21,23
+const dersReverse = [1,2,6,7,8,10,19,21,23];
+
+const hitItems = [
+  "Quando ha mal di testa, quanto spesso il dolore è intenso?",
+  "Quanto spesso il mal di testa la limita nel fare le sue attività quotidiane normali (lavoro in casa o fuori casa, scuola o attività sociali)?",
+  "Quando ha il mal di testa, quanto spesso vorrebbe potersi sdraiare?",
+  "Nelle ultime 4 settimane, quanto spesso si è sentito/a troppo stanco/a per fare il lavoro o le attività quotidiane a causa del mal di testa?",
+  "Nelle ultime 4 settimane, quanto spesso si è sentito/a stufo/a o irritato/a a causa del mal di testa?",
+  "Nelle ultime 4 settimane, quanto spesso il mal di testa ha limitato la sua capacità di concentrarsi nel lavoro o nelle attività quotidiane?"
+];
+const hitVals = [6,8,10,11,13];
+const hitLabels = ["Mai","Raramente","A volte","Molto spesso","Sempre"];
+
+const midasItems = [
+  {q:"Quanti giorni negli ultimi 3 mesi ha perso dal lavoro o dalla scuola a causa della cefalea?", key:"MIDAS_1"},
+  {q:"Quanti giorni negli ultimi 3 mesi la sua produttività al lavoro o a scuola è stata ridotta della metà o più a causa della cefalea? (non contare i giorni già contati alla domanda 1)", key:"MIDAS_2"},
+  {q:"Quanti giorni negli ultimi 3 mesi non ha potuto svolgere i lavori domestici a causa della cefalea?", key:"MIDAS_3"},
+  {q:"Quanti giorni negli ultimi 3 mesi la sua produttività nelle attività domestiche è stata ridotta della metà o più? (non contare i giorni già contati alla domanda 3)", key:"MIDAS_4"},
+  {q:"Quanti giorni negli ultimi 3 mesi ha perso attività familiari, sociali o ricreative a causa della cefalea?", key:"MIDAS_5"}
+];
+
+// ---- BUILD ----
+function buildRadioBlock(container, items, prefix, colorClass, cols, labelsFn) {
+  items.forEach((txt, i) => {
+    const row = document.createElement('div');
+    row.className = `item it${cols}`;
+    let html = `<div class="item-q"><span class="item-n">${i+1}</span><span class="item-text">${txt}</span></div>`;
+    const n = cols === 4 ? 4 : 5;
+    for (let v = 0; v < n; v++) {
+      const label = labelsFn ? labelsFn(v) : v;
+      html += `<div class="item-cell"><input type="radio" class="r-${colorClass}" name="${prefix}${i}" id="${prefix}${i}v${v}" value="${v}" onchange="updateInfo('${prefix}',${items.length})"><label class="rl" for="${prefix}${i}v${v}">${label}</label></div>`;
+    }
+    row.innerHTML = html;
+    container.appendChild(row);
+  });
+}
+
+function buildPCS() {
+  const c = document.getElementById('pcs-c');
+  pcsGroups.forEach(g => {
+    const hdr = document.createElement('div'); hdr.className='sub-label'; hdr.textContent=g.label; c.appendChild(hdr);
+    g.items.forEach(({i,t}) => {
+      const idx = i-1;
+      const row = document.createElement('div'); row.className='item it5';
+      let html = `<div class="item-q"><span class="item-n">${i}</span><span class="item-text">${t}</span></div>`;
+      for (let v=0;v<=4;v++) html += `<div class="item-cell"><input type="radio" class="r-purple" name="pcs${idx}" id="pcs${idx}v${v}" value="${v}" onchange="updateInfo('pcs',13)"><label class="rl" for="pcs${idx}v${v}">${v}</label></div>`;
+      row.innerHTML = html; c.appendChild(row);
+    });
+  });
+}
+
+function buildHADS() {
+  const c = document.getElementById('hads-c');
+  hadsItems.forEach((item, i) => {
+    const row = document.createElement('div'); row.className='item'; row.style.display='block'; row.style.padding='14px 0';
+    let html = `<div style="font-size:13px;color:var(--ink);margin-bottom:10px"><span style="font-size:11px;color:var(--ink-light);margin-right:8px">${i+1}</span>${item.t}</div>`;
+    html += `<div style="display:flex;flex-wrap:wrap;gap:8px">`;
+    item.opts.forEach((opt, v) => {
+      html += `<label style="cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-mid);background:white;border:.5px solid var(--rule);border-radius:20px;padding:5px 12px;transition:all .12s" id="hads${i}lbl${v}">
+        <input type="radio" class="r-orange" name="hads${i}" id="hads${i}v${v}" value="${v}" onchange="updateInfo('hads',14);styleHADS(${i},${v})" style="display:none">${opt}</label>`;
+    });
+    html += `</div>`;
+    row.innerHTML = html; c.appendChild(row);
+  });
+}
+
+function styleHADS(itemIdx, val) {
+  for (let v=0;v<4;v++) {
+    const lbl = document.getElementById(`hads${itemIdx}lbl${v}`);
+    if (lbl) { lbl.style.background = v===val ? 'var(--orange-l)' : 'white'; lbl.style.borderColor = v===val ? 'var(--orange)' : 'var(--rule)'; lbl.style.color = v===val ? 'var(--orange)' : 'var(--ink-mid)'; }
+  }
+}
+
+function buildDERS() {
+  const c = document.getElementById('ders-c');
+  dersItems.forEach((txt, i) => {
+    const row = document.createElement('div'); row.className='item it5';
+    let html = `<div class="item-q"><span class="item-n">${i+1}</span><span class="item-text">${txt}</span></div>`;
+    for (let v=1;v<=5;v++) html += `<div class="item-cell"><input type="radio" class="r-teal" name="ders${i}" id="ders${i}v${v}" value="${v}" onchange="updateInfo('ders',33)"><label class="rl" for="ders${i}v${v}">${v}</label></div>`;
+    row.innerHTML = html; c.appendChild(row);
+  });
+}
+
+function buildHIT() {
+  const c = document.getElementById('hit-c');
+  hitItems.forEach((txt, i) => {
+    const row = document.createElement('div'); row.className='item it-hit';
+    let html = `<div class="item-q"><span class="item-n">${i+1}</span><span class="item-text">${txt}</span></div>`;
+    hitVals.forEach((v, vi) => html += `<div class="item-cell"><input type="radio" class="r-rose" name="hit${i}" id="hit${i}v${vi}" value="${v}" onchange="updateInfo('hit',6)"><label class="rl" for="hit${i}v${vi}" title="${hitLabels[vi]}">${hitLabels[vi].charAt(0)}</label></div>`);
+    row.innerHTML = html; c.appendChild(row);
+  });
+}
+
+function buildMIDAS() {
+  const c = document.getElementById('midas-c');
+  midasItems.forEach((item, i) => {
+    const row = document.createElement('div'); row.className='midas-item';
+    row.innerHTML = `<div class="midas-q"><span style="font-size:11px;color:var(--ink-light);margin-right:8px">${i+1}</span>${item.q}</div>
+      <input class="midas-input" type="number" min="0" max="91" id="${item.key}" placeholder="0" oninput="updateInfo('midas',5)">
+      <span class="midas-unit">giorni</span>`;
+    c.appendChild(row);
+  });
+}
+
+// ---- PROGRESS ----
+function updateInfo(prefix, total) {
+  let answered = 0;
+  if (prefix==='midas') {
+    midasItems.forEach(item => { const el=document.getElementById(item.key); if(el && el.value!=='') answered++; });
+  } else {
+    for (let i=0;i<total;i++) { if(document.querySelector(`input[name="${prefix}${i}"]:checked`)) answered++; }
+  }
+  const el = document.getElementById(`${prefix}-info`);
+  if (el) el.textContent = `${answered} / ${total} risposte`;
+}
+
+function goTo(step) {
+  document.getElementById(`s${currentStep}`).classList.remove('active');
+  document.getElementById(`s${step}`).classList.add('active');
+  currentStep = step;
+  const pct = Math.round((step / (TOTAL_STEPS-1)) * 100);
+  document.getElementById('prog').style.width = pct + '%';
+  const labels = ['Inizio','Dati generali','LDQ','SDS','PCS-I','HADS','DERS','HIT-6','MIDAS','Riepilogo','Fine'];
+  document.getElementById('step-txt').textContent = labels[step] || '';
+  document.getElementById('step-num').textContent = step > 0 && step < 9 ? `Sezione ${step} di 7` : '';
+  if (step===9) buildRiepilogo();
+  window.scrollTo(0,0);
+}
+
+// ---- RIEPILOGO ----
+function getVal(prefix, idx) { const el=document.querySelector(`input[name="${prefix}${idx}"]:checked`); return el ? parseInt(el.value) : null; }
+
+function calcScores() {
+  const d = {};
+  // LDQ
+  let ldqTot=0; for(let i=0;i<10;i++){const v=getVal('ldq',i); d[`LDQ_${i+1}`]=v??''; ldqTot+=(v||0);} d.LDQ_TOT=ldqTot;
+  // SDS
+  let sdsTot=0; for(let i=0;i<5;i++){const v=getVal('sds',i); d[`SDS_${i+1}`]=v??''; sdsTot+=(v||0);} d.SDS_TOT=sdsTot;
+  // PCS
+  let pcsTot=0,help=0,mag=0,rum=0;
+  const helpIdx=[0,1,2,3,4,11],magIdx=[5,6,12],rumIdx=[7,8,9,10];
+  for(let i=0;i<13;i++){const v=getVal('pcs',i); d[`PCS_${i+1}`]=v??''; pcsTot+=(v||0); if(helpIdx.includes(i))help+=(v||0); if(magIdx.includes(i))mag+=(v||0); if(rumIdx.includes(i))rum+=(v||0);}
+  d.PCS_TOT=pcsTot; d.PCS_Impotenza=help; d.PCS_Magnificazione=mag; d.PCS_Ruminazione=rum;
+  // HADS
+  let hAnsia=0,hDep=0;
+  // Ansia: item 1,3,5,7,9,11,13 (0-based: 0,2,4,6,8,10,12)
+  // Dep: item 2,4,6,8,10,12,14 (0-based: 1,3,5,7,9,11,13)
+  const hadsAnsia=[0,2,4,6,8,10,12], hadsDep=[1,3,5,7,9,11,13];
+  for(let i=0;i<14;i++){
+    let v=getVal('hads',i); d[`HADS_${i+1}`]=v??'';
+    if(v!==null){const rev=hadsItems[i].rev; const score=rev?(3-v):v; if(hadsAnsia.includes(i))hAnsia+=score; else hDep+=score;}
+  }
+  d.HADS_Ansia=hAnsia; d.HADS_Depressione=hDep;
+  // DERS
+  let dersTot=0,na=0,goals=0,imp=0,aware=0,strat=0,clar=0;
+  const dersNA=[10,11,19,23,27,28],dersGoals=[12,16,24,32],dersImp=[13,17,25,30],dersAware=[1,5,7,9],dersStrat=[14,15,21,26,29,31,32],dersClar=[3,4,8];
+  for(let i=0;i<33;i++){
+    let v=getVal('ders',i+1) ?? null;
+    if(v===null){ d[`DERS_${i+1}`]=''; continue; }
+    const isRev = dersReverse.includes(i+1);
+    const score = isRev ? (6-v) : v;
+    d[`DERS_${i+1}`]=v; dersTot+=score;
+    if(dersNA.includes(i))na+=score;
+    if(dersGoals.includes(i))goals+=score;
+    if(dersImp.includes(i))imp+=score;
+    if(dersAware.includes(i))aware+=score;
+    if(dersStrat.includes(i))strat+=score;
+    if(dersClar.includes(i))clar+=score;
+  }
+  d.DERS_TOT=dersTot; d.DERS_NonAccettazione=na; d.DERS_Goals=goals; d.DERS_Impulso=imp; d.DERS_Consapevolezza=aware; d.DERS_Strategie=strat; d.DERS_Chiarezza=clar;
+  // HIT-6
+  let hitTot=0;
+  for(let i=0;i<6;i++){const el=document.querySelector(`input[name="hit${i}"]:checked`); const v=el?parseInt(el.value):null; d[`HIT6_${i+1}`]=v??''; hitTot+=(v||0);}
+  d.HIT6_TOT=hitTot;
+  // MIDAS
+  let midasTot=0;
+  midasItems.forEach((item,i)=>{const el=document.getElementById(item.key); const v=el&&el.value!==''?parseInt(el.value):0; d[item.key]=v; midasTot+=v;});
+  d.MIDAS_TOT=midasTot;
+  let grado=''; if(midasTot<=5)grado='I'; else if(midasTot<=10)grado='II'; else if(midasTot<=20)grado='III'; else grado='IV';
+  d.MIDAS_Grado=grado;
+  // Anagrafica
+  ['ID_Paziente','Data_Nascita','Sesso','Scolarita','Professione','Tipo_Cefalea','Farmaco_Overuse','Giorni_Cefalea_Mese','Anni_Cefalea','Anni_Cronica','Anni_Overuse','Fallimento_Withdrawal_Precedente'].forEach(k=>{const el=document.getElementById(k); d[k]=el?el.value:'';});
+  return d;
+}
+
+function buildRiepilogo() {
+  const d = calcScores();
+  const rows = [
+    {label:'LDQ', score:d.LDQ_TOT, max:30, cutoff:7, color:'var(--blue)'},
+    {label:'SDS', score:d.SDS_TOT, max:15, cutoff:8, color:'var(--green)'},
+    {label:'PCS-I', score:d.PCS_TOT, max:52, cutoff:30, color:'var(--purple)'},
+    {label:'HADS Ansia', score:d.HADS_Ansia, max:21, cutoff:8, color:'var(--orange)'},
+    {label:'HADS Depressione', score:d.HADS_Depressione, max:21, cutoff:8, color:'var(--orange)'},
+    {label:'DERS', score:d.DERS_TOT, max:165, cutoff:80, color:'var(--teal)'},
+    {label:'HIT-6', score:d.HIT6_TOT, max:78, cutoff:60, color:'var(--rose)'},
+    {label:'MIDAS', score:d.MIDAS_TOT, max:'—', cutoff:null, color:'var(--red)', extra:`Grado ${d.MIDAS_Grado}`}
+  ];
+  let html = `<div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:14px">Riepilogo punteggi — ${d.ID_Paziente||'paziente non identificato'}</div>`;
+  html += `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">`;
+  rows.forEach(r => {
+    const pos = r.cutoff && r.score >= r.cutoff;
+    const badge = r.cutoff ? `<span style="font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500;background:${pos?'var(--warn-l)':'var(--green-l)'};color:${pos?'var(--warn)':'var(--green)'}">${pos?'≥ cutoff':'< cutoff'}</span>` : `<span style="font-size:11px;color:var(--ink-light)">${r.extra||''}</span>`;
+    html += `<div style="background:var(--page);border:.5px solid var(--rule);border-radius:8px;padding:10px 14px">
+      <div style="font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:${r.color};margin-bottom:3px">${r.label}</div>
+      <div style="display:flex;align-items:baseline;gap:6px">
+        <span style="font-size:22px;font-weight:300;font-family:'Source Serif 4',serif;color:var(--ink)">${r.score}</span>
+        <span style="font-size:12px;color:var(--ink-light)">/ ${r.max}</span>
+        ${badge}
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  document.getElementById('riepilogo').innerHTML = html;
+}
+
+// ---- INVIO ----
+async function sendData() {
+  const btn = document.getElementById('btn-send');
+  btn.disabled = true; btn.textContent = 'Invio in corso...';
+  const data = calcScores();
+  try {
+    await fetch(SCRIPT_URL, {
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    });
+    goTo(10);
+  } catch(e) {
+    document.getElementById('err-msg').style.display='block';
+    btn.disabled=false; btn.textContent='Invia al centro cefalee ✓';
+  }
+}
+
+// ---- QR CODE ----
+QRCode.toCanvas(document.createElement('canvas'), 'https://drive.google.com/file/d/13FaM10VZJhjJtC9OCs4BXIDflgoGq1-Z/view?usp=sharing', {width:100,margin:1,color:{dark:'#1a1a2e',light:'#fafaf8'}}, (err,canvas)=>{
+  if(!err){canvas.style.cssText='width:100px;height:100px;border-radius:8px'; document.getElementById('qr-cover').appendChild(canvas);}
+});
+
+// ---- INIT ----
+document.addEventListener("DOMContentLoaded", function() {
+buildRadioBlock(document.getElementById('ldq-c'), ldqItems, 'ldq', 'blue', 4, null);
+buildRadioBlock(document.getElementById('sds-c'), sdsItems, 'sds', 'green', 4, null);
+buildPCS();
+buildHADS();
+buildDERS();
+buildHIT();
+buildMIDAS();
+});
+</script>
+</body>
+</html>
